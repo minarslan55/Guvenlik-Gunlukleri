@@ -24,3 +24,8 @@ import pandas as pd
 veriler = pd.read_csv("veriler/giris_kayitlari.csv")
 
 print(veriler)
+
+print("Toplam kayit sayisi:", len(veriler))
+
+print("Basarili girisler:")
+print(veriler[veriler["durum"] == "Basarili"])
