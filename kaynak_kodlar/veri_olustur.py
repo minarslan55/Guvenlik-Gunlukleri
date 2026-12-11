@@ -18,3 +18,9 @@ durum3 = "Basarili"
 print(kullanici1, saat1, ip1, durum1)
 print(kullanici2, saat2, ip2, durum2)
 print(kullanici3, saat3, ip3, durum3)
+
+import pandas as pd
+
+veriler = pd.read_csv("veriler/giris_kayitlari.csv")
+
+print(veriler)
