@@ -1,0 +1,18 @@
+#Proje Hakkında
+Bu proje, Python kullanılarak güvenlik günlüklerinin analiz edilmesini ve olağandışı kullanıcı girişlerinin tespit edilmesini amaçlamaktadır.
+
+#Projenin Amacı
+Kullanıcı giriş kayıtlarını inceleyerek normal davranışlardan farklı olayları belirlemek, sınıflandırmak ve görselleştirmek.
+
+#Kullanılacak Teknolojiler
+- Python
+- GitHub
+
+#Projenin Hedefleri
+1.Örnek güvenlik günlükleri oluşturmak.
+2.Kullanıcı giriş kayıtlarını analiz etmek.
+3.Olağandışı giriş davranışlarını tespit etmek.
+4.Analiz sonuçlarını grafiklerle göstermek.
+
+#Proje Durumu
+Proje henüz geliştirme aşamasında.
