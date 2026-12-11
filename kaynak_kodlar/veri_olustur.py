@@ -29,3 +29,10 @@ print("Toplam kayit sayisi:", len(veriler))
 
 print("Basarili girisler:")
 print(veriler[veriler["durum"] == "Basarili"])
+
+supheli_girisler = veriler[
+    (veriler["saat"] < "06:00")
+]
+
+print("Gece saatlerinde yapilan girisler:")
+print(supheli_girisler)
