@@ -36,3 +36,12 @@ supheli_girisler = veriler[
 
 print("Gece saatlerinde yapilan girisler:")
 print(supheli_girisler)
+
+basarisiz_girisler = veriler[
+    veriler["durum"] == "Basarisiz"
+]
+
+print("Basarisiz giris kayitlari:")
+print(basarisiz_girisler)
+
+print("Basarisiz giris sayisi:", len(basarisiz_girisler))
