@@ -51,3 +51,83 @@ sonuclar = pd.concat([supheli_girisler, basarisiz_girisler])
 sonuclar.to_csv("sonuclar/supheli_girisler.csv", index=False)
 
 print("Supheli girisler dosyaya kaydedildi.")
+import matplotlib.pyplot as plt
+
+# Giris durumlarinin sayisini hesapla
+durum_sayilari = veriler["durum"].value_counts()
+
+# Grafik olustur
+plt.figure(figsize=(7, 5))
+durum_sayilari.plot(kind="bar")
+
+# Grafik basliklari
+plt.title("Kullanici Giris Durumlari")
+plt.xlabel("Giris Durumu")
+plt.ylabel("Kayit Sayisi")
+
+# Grafik duzenlemeleri
+plt.xticks(rotation=0)
+plt.tight_layout()
+
+# Grafiği kaydet
+plt.savefig("sonuclar/giris_durumlari.png")
+
+# Grafiği ekranda goster
+plt.show()
+# Ayni IP adresinden yapilan basarisiz girisleri say
+ip_basarisiz_sayilari = basarisiz_girisler["ip_adresi"].value_counts()
+
+# Birden fazla basarisiz girisi olan IP adreslerini bul
+tekrarlanan_ipler = ip_basarisiz_sayilari[
+    ip_basarisiz_sayilari >= 2
+]
+
+print("Tekrarlanan basarisiz giris yapan IP adresleri:")
+print(tekrarlanan_ipler)
+print(tekrarlanan_ipler)
+# Tekrarlanan IP adresleri icin rapor olustur
+tekrarlanan_ip_ozeti = tekrarlanan_ipler.reset_index()
+
+tekrarlanan_ip_ozeti.columns = [
+    "ip_adresi",
+    "basarisiz_giris_sayisi"
+]
+
+tekrarlanan_ip_ozeti.to_csv(
+    "sonuclar/tekrarlanan_ipler.csv",
+    index=False
+)
+
+print("Tekrarlanan IP raporu kaydedildi.")
+# Kullanici bazli basarisiz giris analizi
+kullanici_raporu = (
+    basarisiz_girisler.groupby("kullanici")
+    .size()
+    .reset_index(name="basarisiz_giris_sayisi")
+)
+
+print("Kullanici bazli basarisiz giris raporu:")
+print(kullanici_raporu)
+
+# Raporu CSV dosyasina kaydet
+kullanici_raporu.to_csv(
+    "sonuclar/kullanici_basarisiz_giris_raporu.csv",
+    index=False
+)
+
+print("Kullanici bazli rapor kaydedildi.")
+# Kullanici bazli basarisiz giris grafigi
+kullanici_giris_sayilari = basarisiz_girisler["kullanici"].value_counts()
+
+plt.figure(figsize=(7, 5))
+kullanici_giris_sayilari.plot(kind="bar")
+
+plt.title("Kullanici Bazli Basarisiz Girisler")
+plt.xlabel("Kullanici")
+plt.ylabel("Basarisiz Giris Sayisi")
+
+plt.xticks(rotation=0)
+plt.tight_layout()
+
+plt.savefig("sonuclar/kullanici_basarisiz_girisleri.png")
+plt.show()
