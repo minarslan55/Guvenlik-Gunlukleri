@@ -46,7 +46,9 @@ print(basarisiz_girisler)
 
 print("Basarisiz giris sayisi:", len(basarisiz_girisler))
 
-sonuclar = pd.concat([supheli_girisler, basarisiz_girisler])
+sonuclar = pd.concat(
+    [supheli_girisler, basarisiz_girisler]
+).drop_duplicates()
 
 sonuclar.to_csv("sonuclar/supheli_girisler.csv", index=False)
 
