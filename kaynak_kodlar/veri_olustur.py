@@ -173,3 +173,20 @@ risk_analizi.to_csv(
 
 print("Risk analizi tamamlandi.")
 print(risk_analizi)
+# Risk dagilimi grafigi
+risk_sayilari = risk_analizi["risk_durumu"].value_counts()
+
+plt.figure(figsize=(7, 5))
+risk_sayilari.plot(kind="bar")
+
+plt.title("Kullanici Girislerinin Risk Dagilimi")
+plt.xlabel("Risk Durumu")
+plt.ylabel("Kayit Sayisi")
+
+plt.xticks(rotation=0)
+plt.tight_layout()
+
+plt.savefig("sonuclar/risk_dagilimi.png")
+plt.show()
+
+print("Risk dagilimi grafigi kaydedildi.")
