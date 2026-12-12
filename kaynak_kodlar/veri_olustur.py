@@ -133,3 +133,43 @@ plt.tight_layout()
 
 plt.savefig("sonuclar/kullanici_basarisiz_girisleri.png")
 plt.show()
+# Risk analizi olustur
+risk_analizi = veriler.copy()
+
+# Her IP adresinin basarisiz giris sayisini bul
+ip_basarisiz_sayilari = basarisiz_girisler["ip_adresi"].value_counts()
+
+risk_analizi["basarisiz_ip_giris_sayisi"] = (
+    risk_analizi["ip_adresi"]
+    .map(ip_basarisiz_sayilari)
+    .fillna(0)
+    .astype(int)
+)
+
+# Varsayilan risk durumunu belirle
+risk_analizi["risk_durumu"] = "Normal"
+
+# Gece saatlerindeki girisleri belirle
+gece_kosulu = (
+    (risk_analizi["saat"] < "06:00") |
+    (risk_analizi["saat"] >= "22:00")
+)
+
+risk_analizi.loc[gece_kosulu, "risk_durumu"] = "Incelenmeli"
+
+# Tekrarlanan basarisiz girisleri yuksek risk olarak isaretle
+yuksek_risk_kosulu = (
+    (risk_analizi["durum"] == "Basarisiz") &
+    (risk_analizi["basarisiz_ip_giris_sayisi"] >= 2)
+)
+
+risk_analizi.loc[yuksek_risk_kosulu, "risk_durumu"] = "Yuksek"
+
+# Risk analizini kaydet
+risk_analizi.to_csv(
+    "sonuclar/risk_analizi.csv",
+    index=False
+)
+
+print("Risk analizi tamamlandi.")
+print(risk_analizi)
