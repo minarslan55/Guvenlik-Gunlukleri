@@ -59,7 +59,37 @@ gecersiz_durumlar = veriler[
 if not gecersiz_durumlar.empty:
     print("HATA: Gecersiz giris durumlari bulundu!")
     raise SystemExit(1)
+# Saat formatini kontrol et
+saatler = pd.to_datetime(
+    veriler["saat"].astype(str),
+    format="%H:%M",
+    errors="coerce"
+)
 
+if saatler.isna().any():
+    print("HATA: Gecersiz saat formati bulundu!")
+    raise SystemExit(1)
+
+
+# IP adreslerinin gecerligini kontrol et
+import ipaddress
+
+def ip_adresi_gecerli_mi(adres):
+    try:
+        ipaddress.ip_address(str(adres))
+        return True
+    except ValueError:
+        return False
+
+
+gecersiz_ipler = veriler[
+    ~veriler["ip_adresi"].apply(ip_adresi_gecerli_mi)
+]
+
+if not gecersiz_ipler.empty:
+    print("HATA: Gecersiz IP adresleri bulundu!")
+    print(gecersiz_ipler)
+    raise SystemExit(1)
 print("Veri kontrolleri basariyla tamamlandi!")
 
 print(veriler)
