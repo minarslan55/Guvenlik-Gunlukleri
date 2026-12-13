@@ -1,6 +1,6 @@
-Güvenlik Günlükleri Analizi:
+-Güvenlik Günlükleri Analizi
 
--Proje Hakkında:
+-Proje Hakkında
 
 Bu proje, kullanıcı giriş kayıtlarını inceleyerek olağan dışı veya şüpheli olabilecek giriş davranışlarını tespit etmek amacıyla geliştirilmiştir.
 
@@ -8,23 +8,26 @@ Python kullanılarak hazırlanan proje, örnek kullanıcı giriş verilerini ana
 
 -Projenin Özellikleri:
 
--Kullanıcı giriş kayıtlarını CSV dosyasından okuma
--Başarılı ve başarısız girişleri ayırma
--Gece saatlerinde gerçekleşen girişleri tespit etme
--Aynı IP adresinden tekrarlanan başarısız girişleri bulma
--Kullanıcı bazlı başarısız giriş analizi
--Analiz sonuçlarını CSV dosyalarına kaydetme
--Giriş istatistiklerini grafiklerle görselleştirme
+- Kullanıcı giriş kayıtlarını CSV dosyasından okuma
+- Başarılı ve başarısız girişleri ayırma
+- Gece saatlerinde gerçekleşen girişleri tespit etme
+- Aynı IP adresinden tekrarlanan başarısız girişleri bulma
+- Kullanıcı bazlı başarısız giriş analizi yapma
+- Şüpheli giriş kayıtlarını ayrı bir CSV dosyasına kaydetme
+- Giriş istatistiklerini grafiklerle görselleştirme
+- Kullanıcı girişlerine risk seviyeleri atama
+- Risk dağılımını grafiklerle görselleştirme
 
 -Kullanılan Teknolojiler:
 
--Python
--Pandas
--Matplotlib
+- Python
+- Pandas
+- Matplotlib
+- GitHub
 
--Proje Klasör Yapısı
+-Proje Klasör Yapısı:
 
-'''text
+```text
 Guvenlik-Gunlukleri-Analizi/
 │
 ├── veriler/
@@ -35,38 +38,45 @@ Guvenlik-Gunlukleri-Analizi/
 │
 ├── sonuclar/
 │
-├── README.md
+├── README
 └── requirements.txt
-'''
+```
 
--Kurulum
+-Kurulum:
 
 Gerekli kütüphaneleri yüklemek için:
 
-'''bash
-python -m pip install pandas matplotlib
-'''
+```bash
+python -m pip install -r requirements.txt
+```
 
-#Projeyi Çalıştırma
+-Projeyi Çalıştırma:
 
 Projenin ana klasöründe terminal açılarak şu komut çalıştırılır:
 
-'''bash
+```bash
 python kaynak_kodlar/veri_olustur.py
-'''
+```
 
-#Oluşturulan Raporlar
+-Oluşturulan Raporlar:
 
-Program çalıştırıldığında "sonuçlar" klasöründe aşağıdaki dosyalar oluşturulur:
+Program çalıştırıldığında sonuclar klasöründe aşağıdaki dosyalar oluşturulur:
 
--"supheli_girisler.csv"
--"tekrarlanan_ipler.csv"
--"kullanici_basarisiz_giris_raporu.csv"
--"giris_durumlari.png"
--"kullanici_basarisiz_girisleri.png"
+**CSV Raporları:**
+- `supheli_girisler.csv`
+- `tekrarlanan_ipler.csv`
+- `kullanici_basarisiz_giris_raporu.csv`
+- `risk_analizi.csv`
+
+**Grafikler:**
+- `giris_durumlari.png`
+- `kullanici_basarisiz_girisleri.png`
+- `risk_dagilimi.png`
 
 -Önemli Not:
 
 Projede kullanılan giriş kayıtları örnek amaçlı oluşturulmuştur. Gece saatlerinde yapılan veya tekrarlanan başarısız girişler incelemeye değer davranışlar olarak değerlendirilir. Bunlar tek başına kötü niyetli bir faaliyetin kanıtı değildir.
 
-Bu proje, Python ile veri analizi ve temel güvenlik günlüklerinin incelenmesini öğrenmek amacıyla geliştirilmektedir.
+Risk seviyeleri proje kapsamında belirlenen örnek kurallara göre oluşturulmaktadır.
+
+Bu proje Python ile veri analizi ve temel güvenlik günlüklerinin incelenmesini öğrenmek amacıyla geliştirilmektedir.
