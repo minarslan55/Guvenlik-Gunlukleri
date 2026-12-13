@@ -8,18 +8,22 @@ Python kullanılarak hazırlanan proje, örnek kullanıcı giriş verilerini ana
 
 -Projenin Özellikleri:
 
-- Kullanıcı giriş kayıtlarını CSV dosyasından okuma
+- Kullanıcı giriş kayıtlarını analiz etme
 - Başarılı ve başarısız girişleri ayırma
-- Gece saatlerinde gerçekleşen girişleri tespit etme
-- Aynı IP adresinden tekrarlanan başarısız girişleri bulma
-- Kullanıcı bazlı başarısız giriş analizi yapma
-- Şüpheli giriş kayıtlarını ayrı bir CSV dosyasına kaydetme
-- Giriş istatistiklerini grafiklerle görselleştirme
-- Kullanıcı girişlerine risk seviyeleri atama
-- Risk dağılımını grafiklerle görselleştirme
-- Tespit edilen risklerin nedenlerini açıklama
-- Kullanıcı girişlerine sayısal risk puanları atama
-- Kullanıcı bazlı risk puanlarını karşılaştırmalı grafiklerle gösterme
+- Gece girişlerini tespit etme
+- Tekrarlanan başarısız IP adreslerini bulma
+- Kullanıcı bazlı başarısız giriş analizi
+- Risk seviyelerini belirleme
+- Risk nedenlerini açıklama
+- Sayısal risk puanlama
+- Risk dağılımı grafikleri oluşturma
+- Otomatik veri doğrulama
+- Otomatik test sistemi
+- Tkinter masaüstü kullanıcı arayüzü
+- Risk seviyesine göre filtreleme
+- Kullanıcı adına göre arama
+- CSV raporlarını dışa aktarma
+- Analiz sonuç klasörünü uygulamadan açma
 
 -Kullanılan Teknolojiler:
 
