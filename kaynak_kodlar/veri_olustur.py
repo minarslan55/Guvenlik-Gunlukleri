@@ -262,6 +262,50 @@ risk_analizi["risk_nedeni"] = risk_analizi.apply(
     axis=1
 )
 
+
+# Sayisal risk puani hesaplama
+def risk_puani_hesapla(satir):
+    puan = 0
+
+    # Basarisiz giris: 1 puan
+    if satir["durum"] == "Basarisiz":
+        puan += 1
+
+    # Gece girisi: 1 puan
+    saat = str(satir["saat"])
+
+    if saat < "06:00" or saat >= "22:00":
+        puan += 1
+
+    # Tekrarlanan basarisiz IP: 3 puan
+    if satir["basarisiz_ip_giris_sayisi"] >= 2:
+        puan += 3
+
+    return puan
+
+
+# Her giris icin risk puanini hesapla
+risk_analizi["risk_puani"] = risk_analizi.apply(
+    risk_puani_hesapla,
+    axis=1
+)
+
+
+# Puanlara gore risk seviyesi belirle
+def risk_puani_seviyesi(puan):
+    if puan >= 3:
+        return "Yuksek"
+    elif puan >= 1:
+        return "Incelenmeli"
+    else:
+        return "Normal"
+
+
+risk_analizi["risk_puan_seviyesi"] = (
+    risk_analizi["risk_puani"].apply(risk_puani_seviyesi)
+)
+
+
 risk_analizi.to_csv(
     "sonuclar/risk_analizi.csv",
     index=False
@@ -286,3 +330,26 @@ plt.savefig("sonuclar/risk_dagilimi.png")
 plt.show()
 
 print("Risk dagilimi grafigi kaydedildi.")
+
+
+# Kullanici bazli en yuksek risk puani grafigi
+kullanici_risk_puanlari = (
+    risk_analizi.groupby("kullanici")["risk_puani"]
+    .max()
+    .sort_values(ascending=False)
+)
+
+plt.figure(figsize=(8, 5))
+kullanici_risk_puanlari.plot(kind="bar")
+
+plt.title("Kullanici Bazli En Yuksek Risk Puani")
+plt.xlabel("Kullanici")
+plt.ylabel("Risk Puani")
+
+plt.xticks(rotation=0)
+plt.tight_layout()
+
+plt.savefig("sonuclar/kullanici_risk_puanlari.png")
+plt.show()
+
+print("Kullanici risk puani grafigi kaydedildi.")
