@@ -17,6 +17,7 @@ Python kullanılarak hazırlanan proje, örnek kullanıcı giriş verilerini ana
 - Giriş istatistiklerini grafiklerle görselleştirme
 - Kullanıcı girişlerine risk seviyeleri atama
 - Risk dağılımını grafiklerle görselleştirme
+- Tespit edilen risklerin nedenlerini açıklama
 
 -Kullanılan Teknolojiler:
 
@@ -94,3 +95,25 @@ Projede kullanılan giriş kayıtları örnek amaçlı oluşturulmuştur. Gece s
 Risk seviyeleri proje kapsamında belirlenen örnek kurallara göre oluşturulmaktadır.
 
 Bu proje Python ile veri analizi ve temel güvenlik günlüklerinin incelenmesini öğrenmek amacıyla geliştirilmektedir.
+
+Risk analizi sonucunda her kullanıcı girişine bir risk seviyesi
+ve bu seviyenin belirlenmesine neden olan açıklama atanır.
+
+-Otomatik Testler:
+
+Projede kullanılan verilerin doğruluğunu kontrol etmek amacıyla
+Python unittest kütüphanesiyle otomatik testler hazırlanmıştır.
+
+Test edilen özellikler:
+
+- CSV dosyasının boş olup olmadığını kontrol etme
+- Gerekli sütunların bulunmasını kontrol etme
+- Boş alanları kontrol etme
+- Giriş durumlarının geçerliliğini kontrol etme
+- Saat formatlarını kontrol etme
+- IP adreslerinin geçerliliğini kontrol etme
+
+Testleri çalıştırmak için proje ana klasöründe şu komut kullanılır:
+
+```bash
+python -m unittest discover -s kaynak_kodlar -p "test_*.py" -v
