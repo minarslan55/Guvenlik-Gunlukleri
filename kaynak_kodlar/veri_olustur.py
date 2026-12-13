@@ -21,7 +21,46 @@ print(kullanici3, saat3, ip3, durum3)
 
 import pandas as pd
 
-veriler = pd.read_csv("veriler/giris_kayitlari.csv")
+
+# CSV dosyasini oku ve hata kontrolu yap
+try:
+    veriler = pd.read_csv("veriler/giris_kayitlari.csv")
+except FileNotFoundError:
+    print("HATA: Giris kayitlari dosyasi bulunamadi!")
+    raise SystemExit(1)
+
+# Gerekli sutunlari kontrol et
+gerekli_sutunlar = [
+    "kullanici",
+    "saat",
+    "ip_adresi",
+    "durum"
+]
+
+eksik_sutunlar = [
+    sutun for sutun in gerekli_sutunlar
+    if sutun not in veriler.columns
+]
+
+if eksik_sutunlar:
+    print("HATA: Eksik sutunlar:", eksik_sutunlar)
+    raise SystemExit(1)
+
+# Bos alanlari kontrol et
+if veriler[gerekli_sutunlar].isnull().any().any():
+    print("HATA: CSV dosyasinda bos alanlar bulunuyor!")
+    raise SystemExit(1)
+
+# Giris durumlarini kontrol et
+gecersiz_durumlar = veriler[
+    ~veriler["durum"].isin(["Basarili", "Basarisiz"])
+]
+
+if not gecersiz_durumlar.empty:
+    print("HATA: Gecersiz giris durumlari bulundu!")
+    raise SystemExit(1)
+
+print("Veri kontrolleri basariyla tamamlandi!")
 
 print(veriler)
 
