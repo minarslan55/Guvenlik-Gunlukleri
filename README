@@ -18,6 +18,8 @@ Python kullanılarak hazırlanan proje, örnek kullanıcı giriş verilerini ana
 - Kullanıcı girişlerine risk seviyeleri atama
 - Risk dağılımını grafiklerle görselleştirme
 - Tespit edilen risklerin nedenlerini açıklama
+- Kullanıcı girişlerine sayısal risk puanları atama
+- Kullanıcı bazlı risk puanlarını karşılaştırmalı grafiklerle gösterme
 
 -Kullanılan Teknolojiler:
 
@@ -68,11 +70,13 @@ Program çalıştırıldığında sonuclar klasöründe aşağıdaki dosyalar ol
 - `tekrarlanan_ipler.csv`
 - `kullanici_basarisiz_giris_raporu.csv`
 - `risk_analizi.csv`
+- `risk_analizi.csv` (risk nedeni ve sayısal risk puanları)
 
 **Grafikler:**
 - `giris_durumlari.png`
 - `kullanici_basarisiz_girisleri.png`
 - `risk_dagilimi.png`
+- `kullanici_risk_puanlari.png`
 
 -Grafiksel Analizler:
 
