@@ -1,9 +1,9 @@
-kullanici,saat,ip_adresi,durum,basarisiz_ip_giris_sayisi,risk_durumu,risk_nedeni
-Mert,09:15,192.168.1.10,Basarili,0,Normal,Ek risk bulgusu yok
-Arzu,10:30,192.168.1.15,Basarisiz,3,Yuksek,Tekrarlanan basarisiz giris
-Berke,03:20,192.168.1.20,Basarili,0,Incelenmeli,Gece saatinde giris
-Arzu,10:31,192.168.1.15,Basarisiz,3,Yuksek,Tekrarlanan basarisiz giris
-Arzu,10:32,192.168.1.15,Basarisiz,3,Yuksek,Tekrarlanan basarisiz giris
-Mert,14:45,192.168.1.10,Basarili,0,Normal,Ek risk bulgusu yok
-Zeynep,22:40,192.168.1.25,Basarili,0,Incelenmeli,Gece saatinde giris
-Cem,02:15,192.168.1.30,Basarisiz,1,Incelenmeli,Gece saatinde giris
+kullanici,saat,ip_adresi,durum,basarisiz_ip_giris_sayisi,risk_durumu,risk_nedeni,risk_puani,risk_puan_seviyesi
+Mert,09:15,192.168.1.10,Basarili,0,Normal,Ek risk bulgusu yok,0,Normal
+Arzu,10:30,192.168.1.15,Basarisiz,3,Yuksek,Tekrarlanan basarisiz giris,4,Yuksek
+Berke,03:20,192.168.1.20,Basarili,0,Incelenmeli,Gece saatinde giris,1,Incelenmeli
+Arzu,10:31,192.168.1.15,Basarisiz,3,Yuksek,Tekrarlanan basarisiz giris,4,Yuksek
+Arzu,10:32,192.168.1.15,Basarisiz,3,Yuksek,Tekrarlanan basarisiz giris,4,Yuksek
+Mert,14:45,192.168.1.10,Basarili,0,Normal,Ek risk bulgusu yok,0,Normal
+Zeynep,22:40,192.168.1.25,Basarili,0,Incelenmeli,Gece saatinde giris,1,Incelenmeli
+Cem,02:15,192.168.1.30,Basarisiz,1,Incelenmeli,Gece saatinde giris,2,Incelenmeli
