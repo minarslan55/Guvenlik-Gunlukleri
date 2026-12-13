@@ -73,6 +73,20 @@ Program çalıştırıldığında sonuclar klasöründe aşağıdaki dosyalar ol
 - `kullanici_basarisiz_girisleri.png`
 - `risk_dagilimi.png`
 
+-Grafiksel Analizler:
+
+--Giriş Durumlarının Dağılımı:
+
+![Giriş Durumları](sonuclar/giris_durumlari.png)
+
+--Kullanıcı Bazlı Başarısız Girişler:
+
+![Kullanıcı Bazlı Analiz](sonuclar/kullanici_basarisiz_girisleri.png)
+
+--Risk Dağılımı:
+
+![Risk Dağılımı](sonuclar/risk_dagilimi.png)
+
 -Önemli Not:
 
 Projede kullanılan giriş kayıtları örnek amaçlı oluşturulmuştur. Gece saatlerinde yapılan veya tekrarlanan başarısız girişler incelemeye değer davranışlar olarak değerlendirilir. Bunlar tek başına kötü niyetli bir faaliyetin kanıtı değildir.
