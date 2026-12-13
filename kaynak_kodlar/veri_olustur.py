@@ -235,6 +235,33 @@ yuksek_risk_kosulu = (
 risk_analizi.loc[yuksek_risk_kosulu, "risk_durumu"] = "Yuksek"
 
 # Risk analizini kaydet
+
+# Risk nedenlerini belirle
+def risk_nedeni_belirle(satir):
+    nedenler = []
+
+    saat = str(satir["saat"])
+
+    if saat < "06:00" or saat >= "22:00":
+        nedenler.append("Gece saatinde giris")
+
+    if (
+        satir["durum"] == "Basarisiz"
+        and satir["basarisiz_ip_giris_sayisi"] >= 2
+    ):
+        nedenler.append("Tekrarlanan basarisiz giris")
+
+    if not nedenler:
+        return "Ek risk bulgusu yok"
+
+    return "; ".join(nedenler)
+
+
+risk_analizi["risk_nedeni"] = risk_analizi.apply(
+    risk_nedeni_belirle,
+    axis=1
+)
+
 risk_analizi.to_csv(
     "sonuclar/risk_analizi.csv",
     index=False
